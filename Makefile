@@ -1,19 +1,27 @@
 CC="cc"
 NAME = libftprintf.a
 OBJ = ft_printf.o
+LIB = libft/libft.a
 
-all: $(OBJ)
-	ar rc $(NAME) $(OBJ)
+all: $(NAME)
+
+$(NAME): $(LIB) $(OBJ)
+	cp $(LIB) $(NAME)
+	ar rcs $(NAME) $(OBJ)
+
+$(LIB):
+	$(MAKE) -C libft
 
 $(OBJ): %.o:%.c
-	$(CC) -fPIC -Wall -Wextra -Werror -o $@ -c $<
-
+	$(CC)  -fPIC -Wall -Wextra -Werror -o $@ -c $<
 
 clean:
-	rm -f $(OBJ)
+	$(MAKE) -C libft fclean
+	rm -f $(LIB)
 
 fclean: clean
-	rm -f $(NAME)
+	$(MAKE) -C libft fclean
+	rm -f $(NAME) 
 
 re: fclean all
 
