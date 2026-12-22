@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:54:36 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/21 20:04:44 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/22 10:35:57 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ void write_long_as_hex(long input_data, int *len){
 
 	if (input_data < 16){
 		/* set =  */
+			write(1, "0x", 2);		
 			write(1, &("0123456789abcdef"[input_data % 16]), 1);		
 		return;
 	}
@@ -38,9 +39,16 @@ void write_long_as_hex(long input_data, int *len){
 
 int write_pointer(void * input_data){
 
+	if (input_data == NULL)
+	{
+		write(1, "(nil)", 5);
+		return 7;
+	}
 	long input_data_temp = (long)input_data;
 	int len = 0;
 	write_long_as_hex(input_data_temp, &len);
+
+
 
 	return len;
 }
