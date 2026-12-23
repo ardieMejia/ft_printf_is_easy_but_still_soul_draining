@@ -6,16 +6,12 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:49:44 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 19:05:29 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/23 19:29:09 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
-#include <stdio.h>
-#include <stdarg.h>
-#include <stdbool.h>
 #include "ft_printf.h"
-#include "limits.h"
 
 void	validate_specifier_and_write(va_list *arg, char input_char, int *len)
 {

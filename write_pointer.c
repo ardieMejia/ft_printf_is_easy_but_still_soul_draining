@@ -6,14 +6,11 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:54:36 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 19:08:30 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/23 19:28:37 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
-#include <stdio.h>
-#include <stdarg.h>
-#include <stdbool.h>
 #include "ft_printf.h"
 
 void	write_pointer_internal(long input_data, int *len)

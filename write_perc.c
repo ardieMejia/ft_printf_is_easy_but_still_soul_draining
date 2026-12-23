@@ -6,14 +6,11 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 18:54:32 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 19:14:10 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/23 19:28:37 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
-#include <stdio.h>
-#include <stdarg.h>
-#include <stdbool.h>
 #include "ft_printf.h"
 
 int	write_perc(void)

@@ -6,14 +6,11 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:47:44 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 18:34:21 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/23 19:28:37 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
-#include <stdio.h>
-#include <stdarg.h>
-#include <stdbool.h>
 #include "ft_printf.h"
 
 void	write_integer_unsigned_internal(unsigned int input_data, int *len)

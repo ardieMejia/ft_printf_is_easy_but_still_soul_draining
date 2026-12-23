@@ -6,14 +6,11 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:53:34 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 19:12:55 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/23 19:27:57 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
-#include <stdio.h>
-#include <stdarg.h>
-#include <stdbool.h>
 #include "ft_printf.h"
 
 int	write_string(char *input_data)
