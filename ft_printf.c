@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:49:44 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 17:43:22 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/23 17:50:53 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,27 +19,6 @@
 
 
 
-void	write_integer_unsigned_internal(unsigned int input_data, int * len){
-
-
-	if (input_data < 10){
-		write(1, &("0123456789"[input_data % 10]), 1);
-		return;
-	}
-	write_integer_unsigned_internal(input_data / 10, len);
-	write(1, &("0123456789"[input_data % 10]), 1);		
-
-}
-
-int	write_integer_unsigned(unsigned int input_data){
-
-	int len = 0;
-	write_integer_unsigned_internal(input_data, &len);
-
-
-
-	return len;
-}	
 
 void validate_specifier_and_write(va_list *arg, char input_char, int *len){
 	// c s p d i u x X %
@@ -60,6 +39,9 @@ void validate_specifier_and_write(va_list *arg, char input_char, int *len){
 	}
 	else if(input_char == 'x'){
 		*len += write_hexa_lowercase(va_arg(*arg, int));
+	}
+	else if(input_char == 'X'){
+		*len += write_hexa_uppercase(va_arg(*arg, int));
 	}
 	else if(input_char == '%')
 		write(1, "%", 1);

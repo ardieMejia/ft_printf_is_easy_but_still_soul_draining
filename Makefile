@@ -5,7 +5,9 @@ write_char.o \
 write_string.o \
 write_pointer.o \
 write_integer.o \
-write_hexa_lowercase.o
+write_integer_unsigned.o \
+write_hexa_lowercase.o \
+write_hexa_uppercase.o
 LIB = libft/libft.a
 
 all: $(NAME)
