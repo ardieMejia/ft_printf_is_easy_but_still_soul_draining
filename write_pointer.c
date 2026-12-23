@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:54:36 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 18:02:39 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/23 19:08:30 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,17 @@
 #include <stdbool.h>
 #include "ft_printf.h"
 
-void	write_long_as_hex(long input_data, int *len)
+void	write_pointer_internal(long input_data, int *len)
 {
 	if (input_data < 16)
 	{
+		(*len) += 3;
 		write(1, "0x", 2);
 		write(1, &("0123456789abcdef"[input_data % 16]), 1);
 		return ;
 	}
-	write_long_as_hex(input_data / 16, len);
+	(*len)++;
+	write_pointer_internal(input_data / 16, len);
 	write(1, &("0123456789abcdef"[input_data % 16]), 1);
 }
 
@@ -36,10 +38,10 @@ int	write_pointer(void *input_data)
 	if (input_data == NULL)
 	{
 		write(1, "(nil)", 5);
-		return (7);
+		return (5);
 	}
 	input_data_temp = (long)input_data;
 	len = 0;
-	write_long_as_hex(input_data_temp, &len);
+	write_pointer_internal(input_data_temp, &len);
 	return (len);
 }

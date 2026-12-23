@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:34:16 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 17:34:27 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/23 19:07:32 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,28 +17,27 @@
 #include "ft_printf.h"
 #include "limits.h"
 
+void	write_hexa_lowercase_internal(int input_data, int *len)
+{
+	unsigned int	num;
 
-void write_hexa_lowercase_internal(int input_data, int * len){
-	unsigned int num = (unsigned int)input_data;
-	if (num < 16){
+	num = (unsigned int)input_data;
+	if (num < 16)
+	{
+		(*len)++;
 		write(1, &("0123456789abcdef"[num % 16]), 1);
-		return;
+		return ;
 	}
-
+	(*len)++;
 	write_hexa_lowercase_internal(num / 16, len);
 	write(1, &("0123456789abcdef"[num % 16]), 1);
-
 }
 
+int	write_hexa_lowercase(int input_data)
+{
+	int	len;
 
-
-
-
-int	write_hexa_lowercase(int input_data){
-
-	int len = 0;
-	/* unsigned int temp_num = (unsigned int)input_data; */
+	len = 0;
 	write_hexa_lowercase_internal(input_data, &len);
-	
-	return len;
+	return (len);
 }
