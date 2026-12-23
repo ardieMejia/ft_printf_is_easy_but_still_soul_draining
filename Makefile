@@ -3,7 +3,9 @@ NAME = libftprintf.a
 OBJ = ft_printf.o \
 write_char.o \
 write_string.o \
-write_pointer.o
+write_pointer.o \
+write_integer.o \
+write_hexa_lowercase.o
 LIB = libft/libft.a
 
 all: $(NAME)

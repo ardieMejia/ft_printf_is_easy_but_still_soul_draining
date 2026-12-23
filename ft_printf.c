@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:49:44 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/22 17:50:25 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/23 17:43:22 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,6 @@
 #include "limits.h"
 
 
-int write_integer(int input_data)
-{
-	/* char c = (char)input_data; */
-	write(1, ft_itoa(input_data), ft_strlen(ft_itoa(input_data)));
-	return 1;
-}
 
 void	write_integer_unsigned_internal(unsigned int input_data, int * len){
 
@@ -46,38 +40,6 @@ int	write_integer_unsigned(unsigned int input_data){
 
 	return len;
 }	
-
-void write_hexa_lowercase_internal(int input_data, int * len){
-	unsigned int num = (unsigned int)input_data;
-	if (num < 16){
-		write(1, &("0123456789abcdef"[num % 16]), 1);
-		return;
-	}
-
-	write_hexa_lowercase_internal(num / 16, len);
-	write(1, &("0123456789abcdef"[num % 16]), 1);
-
-}
-
-
-
-
-
-int	write_hexa_lowercase(int input_data){
-
-	int len = 0;
-	/* unsigned int temp_num = (unsigned int)input_data; */
-	write_hexa_lowercase_internal(input_data, &len);
-	
-	return len;
-}
-
-
-
-
-
-
-
 
 void validate_specifier_and_write(va_list *arg, char input_char, int *len){
 	// c s p d i u x X %
