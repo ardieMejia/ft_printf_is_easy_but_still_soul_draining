@@ -25,7 +25,7 @@ $(OBJ): %.o:%.c
 
 clean:
 	$(MAKE) -C libft fclean
-	rm -f $(LIB)
+	rm -f $(OBJ)
 
 fclean: clean
 	$(MAKE) -C libft fclean
