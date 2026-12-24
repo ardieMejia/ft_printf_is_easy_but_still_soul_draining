@@ -3,13 +3,13 @@
 # ft_printf
 
 ## Description
-ft_printf is a recreation of the standard C library function 'printf()'. This project aims to introduce how variadic functions work in C by using the '<stdarg.h>' library. The macros involved are as follows:
+ft_printf purpose is to replicate, to some extent, the behaviour of 'printf()'. We learn variadic functions work in C by using the '<stdarg.h>' library. The library provides lots of macros, but the ones involved are:
 - **va_list**:
-- **va_start(va_list ap, last_arg)**:
-- **va_arg(va_list ap, type)**:
-- **va_end(va_list ap)**:
+- **va_start(va_list ap, last_arg)**: tracks the state of variable arguments (...) passed to a function
+- **va_arg(va_list ap, type)**: reads the current (pointed to) argument of va_list. And iterates it (so the next call points to the next argument)
+- **va_end(va_list ap)**: does the necessary memory cleanup of va_list
 
-The library compiles into 'libftprintf.a' and reproduces 'printf' output and return value for the following format specifiers:
+The TARGET is 'libftprintf.a'. The limited supported specifiers are:
 - **%c**: Prints a single character.
 - **%s**: Prints a string of characters.
 - **%p**: Prints a void * pointer argument in hexadecimal format.
@@ -22,21 +22,22 @@ The library compiles into 'libftprintf.a' and reproduces 'printf' output and ret
 
 
 ## Instruction
-### Compilation
+### Example compilation
 ```
-make		# Build libftprintf.a
-make clean	# Remove object files
-make fclean	# Remove object files and libftprintf.a
-make re		# Rebuild libftprintf.a
+make
+```
+### Example cleanup
+```
+make clean
 ```
 ### Using the library
 Include the header file
 ```
 #include "ft_printf.h"
 ```
-Compile program with library
+Example usage
 ```
-cc -Wall -Wextra -Werror main.c libftprintf.a
+cc -Wall -Wextra -Werror <your-own-file.c> libftprintf.a
 ```
 
 ## Resources
