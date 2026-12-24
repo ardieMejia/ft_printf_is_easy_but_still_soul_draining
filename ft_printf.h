@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 19:10:17 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 19:11:23 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/24 14:38:12 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <unistd.h>
 
 int		write_pointer(void *input_data);
-void	write_pointer_internal(long input_data, int *len);
+void	write_pointer_internal(unsigned long input_data, int *len);
 
 int		ft_printf(const char *input_string, ...);
 void	validate_specifier_and_write(va_list *arg, char input_char, int *len);
