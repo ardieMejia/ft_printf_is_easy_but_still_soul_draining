@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:49:44 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/23 19:29:09 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/24 10:09:01 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,6 @@ void	validate_specifier_and_write(va_list *arg, char input_char, int *len)
 		*len += write_hexa_uppercase(va_arg(*arg, int));
 	else if (input_char == '%')
 		*len += write_perc();
-	else
-	{
-		write(1, "%", 1);
-		write(1, &input_char, 1);
-		*len += 2;
-	}
 	return ;
 }
 
